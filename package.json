@@ -4,7 +4,7 @@
   "private": false,
   "description": "Browser-focused liquidGL fork with mobile Safari fixes, canvas live sources, and visualViewport-aware recapture.",
   "license": "MIT",
-  "author": "Fork of liquidGL by NaughtyDuk and contributors",
+  "author": "SashaR316",
   "keywords": [
     "webgl",
     "glassmorphism",

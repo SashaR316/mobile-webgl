@@ -4,8 +4,6 @@ Browser-focused fork of `liquidGL` with practical fixes for mobile Safari, anima
 
 ## What this fork is
 
-This repository contains a standalone `liquidGL` fork prepared for publication on GitHub.
-
 The fork keeps the original `liquidGL` idea and attribution, but adds runtime behavior that was missing for a production-like mobile use case:
 
 - first-class `canvas` live-source support
@@ -18,7 +16,7 @@ The fork keeps the original `liquidGL` idea and attribution, but adds runtime be
 
 ## Why this fork exists
 
-The original library is visually strong, but our use case needed a stable way to refract a live animated `canvas` on narrow iPhones without relying on private internals.
+The original library is visually strong, but it lacked a stable way to refract a live animated `canvas` on narrow iPhones without relying on private internals.
 
 This fork converts those app-specific fixes into library-level behavior.
 
@@ -39,7 +37,6 @@ Detailed notes live in [IMPROVEMENTS.md](./IMPROVEMENTS.md).
 - `index.d.ts`: minimal public type surface for the forked API
 - `NOTICE.md`: upstream attribution and fork provenance
 - `IMPROVEMENTS.md`: summary of the changes and why they matter
-- `PUBLISHING.md`: checklist for publishing this fork to GitHub
 
 ## Current API additions
 

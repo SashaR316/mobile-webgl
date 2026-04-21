@@ -1,10 +1,8 @@
-import {existsSync, readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
-const liquidGLPath = existsSync(resolve(process.cwd(), 'src/liquidGL.js'))
-  ? resolve(process.cwd(), 'src/liquidGL.js')
-  : resolve(process.cwd(), 'webGL/src/liquidGL.js');
+const liquidGLPath = resolve(process.cwd(), 'src/liquidGL.js');
 const liquidGLSource = readFileSync(liquidGLPath, 'utf8');
 type RectLike = {left: number; top: number; width: number; height: number};
 

@@ -87,11 +87,11 @@ Included tests cover:
 
 ## Practical outcome
 
-This fork exists because the original library looked good, but our use case needed stronger mobile runtime behavior.
+This fork exists because the original library looked good, but it needed stronger mobile runtime behavior for mobile-first use cases.
 
 The result is not just "a prettier demo"; it is a more robust browser fork for:
 
 - mobile Safari usage
 - animated canvas refraction
 - production debugging
-- future packaging as a standalone GitHub fork
+- future standalone packaging
