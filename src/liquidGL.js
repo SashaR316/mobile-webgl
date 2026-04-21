@@ -4,7 +4,7 @@
  *
  * Author: NaughtyDuk© – https://liquidgl.naughtyduk.com
  * Licence: MIT
- * Local fork for stable iPhone canvas support.
+ * Maintained adaptation with stable iPhone canvas support.
  * Upstream source: https://cdn.jsdelivr.net/gh/naughtyduk/liquidGL@main/scripts/liquidGL.js
  */
 

@@ -2,7 +2,7 @@
   "name": "mobile-webgl",
   "version": "0.1.0",
   "private": false,
-  "description": "Browser-focused liquidGL fork with mobile Safari fixes, canvas live sources, and visualViewport-aware recapture.",
+  "description": "Mobile-first WebGL glass refraction library for iPhone Safari, animated canvas backgrounds, and viewport-aware recapture.",
   "license": "MIT",
   "author": "SashaR316",
   "keywords": [

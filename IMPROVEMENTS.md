@@ -2,7 +2,7 @@
 
 ## Summary
 
-This fork turns a one-off mobile integration into reusable library behavior.
+This fork turns a mobile-specific integration into reusable library behavior.
 
 The core engineering goal was not to redesign `liquidGL`, but to make its rendering model hold up better when:
 
@@ -97,7 +97,7 @@ Included tests cover:
 
 ## Practical outcome
 
-The result is a more production-ready browser fork for:
+The result is a stronger browser implementation for:
 
 - mobile Safari usage
 - animated canvas refraction

@@ -10,9 +10,9 @@ This project is based on the original `liquidGL` library by NaughtyDuk.
 
 ## Fork provenance
 
-- Upstream script source used for the local fork:
+- Upstream script source used as the base for this repository:
   `https://cdn.jsdelivr.net/gh/naughtyduk/liquidGL@main/scripts/liquidGL.js`
-- Upstream commit recorded during the fork work:
+- Upstream commit recorded during adaptation:
   `dbb6e54eec72994407d5fb7a6e0b7790af30cb92`
 - Upstream commit URL:
   `https://github.com/naughtyduk/liquidGL/commit/dbb6e54eec72994407d5fb7a6e0b7790af30cb92`
