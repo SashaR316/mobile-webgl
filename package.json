@@ -1,0 +1,41 @@
+{
+  "name": "mobile-webgl",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Browser-focused liquidGL fork with mobile Safari fixes, canvas live sources, and visualViewport-aware recapture.",
+  "license": "MIT",
+  "author": "Fork of liquidGL by NaughtyDuk and contributors",
+  "keywords": [
+    "webgl",
+    "glassmorphism",
+    "liquid-glass",
+    "mobile-safari",
+    "html2canvas",
+    "browser"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SashaR316/mobile-webgl.git"
+  },
+  "homepage": "https://github.com/SashaR316/mobile-webgl",
+  "bugs": {
+    "url": "https://github.com/SashaR316/mobile-webgl/issues"
+  },
+  "files": [
+    "src",
+    "test",
+    "README.md",
+    "IMPROVEMENTS.md",
+    "NOTICE.md",
+    "LICENSE",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.3"
+  }
+}
