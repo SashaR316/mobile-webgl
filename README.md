@@ -1,51 +1,37 @@
 # mobile webGL
 
-Browser-focused fork of `liquidGL` with practical fixes for mobile Safari, animated canvas backgrounds, and viewport-driven recapture.
+Mobile-first `liquidGL` fork for WebGL glass refraction on iPhone Safari, animated canvas backgrounds, and viewport-aware recapture.
 
-## What this fork is
+![mobile webGL preview](./assets/liquidGlass-promo-IMG.jpg)
 
-The fork keeps the original `liquidGL` idea and attribution, but adds runtime behavior that was missing for a production-like mobile use case:
+Preview image sourced from the original `liquidGL` project by NaughtyDuk. See [NOTICE.md](./NOTICE.md) for attribution.
 
-- first-class `canvas` live-source support
-- `liveSources` option on `window.liquidGL(...)`
+## What you are looking at
+
+`mobile webGL` keeps the original `liquidGL` idea and rendering model, then extends it for a harder browser target: narrow iPhones, animated `canvas` sources, and mobile viewport changes that can break snapshot-based glass effects.
+
+The goal of this fork is simple: take a visually strong WebGL glass library and make it safer to use in real browser conditions where mobile Safari, `visualViewport`, and live canvas rendering all matter.
+
+## Why this fork matters
+
+- It adds first-class `canvas` live-source support instead of relying on private renderer hacks.
+- It exposes a public `liveSources` API for animated backgrounds and WebGL-driven UI layers.
+- It tracks `visualViewport` changes and recaptures only when viewport metrics actually changed.
+- It applies safer snapshot sizing on iPhone-like devices to reduce unstable uploads.
+- It keeps the work verifiable with regression tests around the new runtime paths.
+
+## Engineering highlights
+
+- `liveSources` option on `window.liquidGL({...})`
 - `window.liquidGL.registerLiveSources(elements)` helper
 - `visualViewport`-aware sync and debounced recapture
-- safer iPhone snapshot scaling
-- debug lifecycle events for field diagnostics
-- regression tests for the mobile-specific paths
+- mobile-focused snapshot scaling guardrails
+- structured debug event store on `window.__liquidGLDebug__`
+- focused Vitest coverage for mobile-specific rendering behavior
 
-## Why this fork exists
+Detailed implementation notes live in [IMPROVEMENTS.md](./IMPROVEMENTS.md).
 
-The original library is visually strong, but it lacked a stable way to refract a live animated `canvas` on narrow iPhones without relying on private internals.
-
-This fork converts those app-specific fixes into library-level behavior.
-
-## Key improvements over upstream
-
-- Animated `canvas` elements can now be registered as official live sources.
-- Mobile Safari viewport changes are tracked through `visualViewport`.
-- Snapshot recapture happens only when viewport or snapshot metrics actually change.
-- Snapshot scale is reduced on iPhone-sized devices to avoid unstable texture/canvas dimensions.
-- App-level hacks were removed in favor of public fork APIs.
-
-Detailed notes live in [IMPROVEMENTS.md](./IMPROVEMENTS.md).
-
-## Project structure
-
-- `src/liquidGL.js`: current forked runtime source
-- `test/liquidgl-fork.test.ts`: regression tests covering the fork behavior
-- `index.d.ts`: minimal public type surface for the forked API
-- `NOTICE.md`: upstream attribution and fork provenance
-- `IMPROVEMENTS.md`: summary of the changes and why they matter
-
-## Current API additions
-
-In addition to the original global API, this fork exposes:
-
-- `liveSources` option in `window.liquidGL({...})`
-- `window.liquidGL.registerLiveSources(elements)`
-
-### Example
+## Quick start
 
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -62,9 +48,14 @@ In addition to the original global API, this fork exposes:
 </script>
 ```
 
-## Test coverage included
+## Fork-specific API
 
-The included tests verify:
+In addition to the original global API, this fork exposes:
+
+- `liveSources` option in `window.liquidGL({...})`
+- `window.liquidGL.registerLiveSources(elements)`
+
+## What is covered by tests
 
 - initialization and snapshot lifecycle
 - `canvas` live-source registration
@@ -73,8 +64,17 @@ The included tests verify:
 - mobile fractional snapshot upload sizing
 - cropped sub-rectangle uploads
 
+## Repository contents
+
+- `src/liquidGL.js`: current forked runtime source
+- `test/liquidgl-fork.test.ts`: regression tests for the fork behavior
+- `index.d.ts`: minimal public type surface
+- `IMPROVEMENTS.md`: engineering breakdown of the fork changes
+- `NOTICE.md`: upstream attribution and provenance
+- `LICENSE`: MIT license
+
 ## Attribution
 
 This project is a fork of the original `liquidGL` library by NaughtyDuk.
 
-See [NOTICE.md](./NOTICE.md) and [LICENSE](./LICENSE) before publishing or renaming the repository.
+See [NOTICE.md](./NOTICE.md) and [LICENSE](./LICENSE) for upstream attribution and licensing.

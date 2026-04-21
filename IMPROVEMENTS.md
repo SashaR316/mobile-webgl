@@ -1,41 +1,50 @@
-# Improvements In This Fork
+# Engineering Improvements In This Fork
 
 ## Summary
 
-This fork focuses on converting an app-specific mobile integration into reusable library behavior.
+This fork turns a one-off mobile integration into reusable library behavior.
+
+The core engineering goal was not to redesign `liquidGL`, but to make its rendering model hold up better when:
+
+- the refracted background is a live `canvas`
+- the browser is mobile Safari
+- the visible viewport changes independently from the layout viewport
 
 ## Main changes
 
-### 1. Generalized live-source registration
+### 1. Public live-source registration
 
-The original app path depended on private video-oriented internals. This fork replaces that with generalized live-source registration.
-
-Added:
+The original app path depended on private video-oriented internals. This fork replaces that with a public live-source path:
 
 - `liveSources` option on `window.liquidGL({...})`
 - `window.liquidGL.registerLiveSources(elements)`
 
+Why this matters:
+
+- animated backgrounds can be wired through public API instead of renderer mutation
+- the integration becomes easier to reason about, document, and test
+
 ### 2. First-class `canvas` live-source support
 
-The fork can now treat `HTMLCanvasElement` as an official live media source, alongside `video`.
+The fork treats `HTMLCanvasElement` as an official live media source alongside `video`.
 
 Why this matters:
 
-- animated WebGL or 2D canvas backgrounds can be refracted in real time
-- the app no longer has to mutate private renderer state
+- animated WebGL and 2D canvas scenes can be refracted in real time
+- the library can support more modern UI stacks where motion is rendered off-DOM
 
 ### 3. `visualViewport`-aware mobile behavior
 
 The fork reads `visualViewport` metrics and reacts to:
 
-- toolbar collapse / expand
+- toolbar collapse and expand
 - mobile viewport shifts
-- orientation changes
+- orientation-driven viewport changes
 
 Why this matters:
 
-- lens alignment no longer drifts as easily on iPhone Safari
-- overlay, mirror, and recapture behavior stay in sync with the visible viewport
+- lens alignment stays closer to the visible viewport on iPhone Safari
+- snapshot recapture is tied to what the user actually sees, not just layout-level resize events
 
 ### 4. Debounced recapture with metric checks
 
@@ -45,12 +54,13 @@ Instead it:
 
 - compares viewport state
 - compares snapshot metrics
-- schedules recapture only when those measurements actually changed
+- schedules recapture only when those measurements changed
 
 Why this matters:
 
 - lower recapture churn
 - fewer unnecessary mobile snapshots
+- less avoidable work during mobile browser chrome movement
 
 ### 5. Safer iPhone snapshot scaling
 
@@ -65,16 +75,16 @@ Why this matters:
 - safer behavior with fractional mobile scales
 - reduced chance of blank or oversized texture paths
 
-### 6. Debug event store
+### 6. Structured debug event store
 
-The fork adds structured debug events on `window.__liquidGLDebug__`.
+The fork keeps structured debug events on `window.__liquidGLDebug__`.
 
 Why this matters:
 
-- easier diagnosis of initialization, recapture, and live-source failures
-- easier comparison between desktop and mobile runs
+- initialization, recapture, and live-source failures become easier to inspect
+- desktop and mobile runs can be compared using the same event trail
 
-### 7. Regression tests
+### 7. Regression tests for the new runtime paths
 
 Included tests cover:
 
@@ -87,11 +97,9 @@ Included tests cover:
 
 ## Practical outcome
 
-This fork exists because the original library looked good, but it needed stronger mobile runtime behavior for mobile-first use cases.
-
-The result is not just "a prettier demo"; it is a more robust browser fork for:
+The result is a more production-ready browser fork for:
 
 - mobile Safari usage
 - animated canvas refraction
-- production debugging
+- debugging real runtime behavior
 - future standalone packaging

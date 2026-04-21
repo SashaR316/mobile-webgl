@@ -22,6 +22,7 @@
     "url": "https://github.com/SashaR316/mobile-webgl/issues"
   },
   "files": [
+    "assets",
     "src",
     "test",
     "README.md",

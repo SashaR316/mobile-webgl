@@ -29,6 +29,12 @@ This fork adds and documents:
 - debug lifecycle events
 - regression tests for the new paths
 
+## Media attribution
+
+- README preview image copied from the upstream repository:
+  `https://raw.githubusercontent.com/naughtyduk/liquidGL/main/assets/liquidGlass-promo-IMG.jpg`
+- Original project owner: NaughtyDuk
+
 ## Publishing note
 
 If you publish this fork to GitHub:
