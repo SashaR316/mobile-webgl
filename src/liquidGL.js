@@ -4,7 +4,7 @@
  *
  * Author: NaughtyDuk© – https://liquidgl.naughtyduk.com
  * Licence: MIT
- * Maintained adaptation with stable iPhone canvas support.
+ * Local fork for stable iPhone canvas support.
  * Upstream source: https://cdn.jsdelivr.net/gh/naughtyduk/liquidGL@main/scripts/liquidGL.js
  */
 
@@ -97,6 +97,10 @@
       store.events.shift();
     }
 
+    if (store.enabled) {
+      console.info(`[liquidGL] ${stage}`, details);
+    }
+
     return event;
   }
 
@@ -150,15 +154,16 @@
    *  Shared renderer (one per page)
    * ------------------------------------------------*/
   class liquidGLRenderer {
-    constructor(snapshotSelector, snapshotResolution = 1.0) {
+    constructor(snapshotSelector, snapshotResolution = 1.0, container = document.body) {
       debugEvent("renderer:init", {
         snapshotSelector,
         snapshotResolution,
       });
+      this.container = container;
       this.canvas = document.createElement("canvas");
-      this.canvas.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;`;
+      this.canvas.style.cssText = `position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;`;
       this.canvas.setAttribute("data-liquid-ignore", "");
-      document.body.appendChild(this.canvas);
+      this.container.appendChild(this.canvas);
 
       const ctxAttribs = {
         alpha: true,
@@ -546,12 +551,10 @@
 
     /* ----------------------------- */
     _resizeCanvas() {
-      const viewport = this._getViewportState();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      this.canvas.width = viewport.innerWidth * dpr;
-      this.canvas.height = viewport.innerHeight * dpr;
-      this.canvas.style.width = `${viewport.innerWidth}px`;
-      this.canvas.style.height = `${viewport.innerHeight}px`;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = this.container.getBoundingClientRect();
+      this.canvas.width = rect.width * dpr;
+      this.canvas.height = rect.height * dpr;
       this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     }
 
@@ -860,20 +863,21 @@
         }
       });
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = window.devicePixelRatio || 1;
+      const containerRect = this.container.getBoundingClientRect();
       this.lenses.forEach((ln) => {
         if (ln._mirrorActive && ln.rectPx) {
           const { left, top, width, height } = ln.rectPx;
           const expand = 2;
           const x = Math.max(
             0,
-            Math.round((left + viewport.offsetLeft) * dpr) - expand
+            Math.round((left - containerRect.left) * dpr) - expand
           );
           const y = Math.max(
             0,
             Math.round(
               this.canvas.height -
-                (top + viewport.offsetTop + height) * dpr
+                (top - containerRect.top + height) * dpr
             ) - expand
           );
           const w = Math.min(
@@ -901,13 +905,13 @@
       const rect = lens.rectPx;
       if (!rect) return;
 
-      const viewport = this._getViewportState();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = window.devicePixelRatio || 1;
+      const containerRect = this.container.getBoundingClientRect();
 
-      const x = (rect.left + viewport.offsetLeft) * dpr;
+      const x = (rect.left - containerRect.left) * dpr;
       const y =
         this.canvas.height -
-        (rect.top + viewport.offsetTop + rect.height) * dpr;
+        (rect.top - containerRect.top + rect.height) * dpr;
       const w = rect.width * dpr;
       const h = rect.height * dpr;
 
@@ -1814,7 +1818,7 @@
       const maxAllowedCss = Math.min(rect.width, rect.height) * 0.5;
       this.radiusCss = Math.min(brPx, maxAllowedCss);
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = window.devicePixelRatio || 1;
       this.radiusGl = this.radiusCss * dpr;
 
       if (this._shadowSyncFn) {
@@ -1904,13 +1908,12 @@
 
       const syncShadow = () => {
         if (!this._shadowEl) return;
-        const viewport = this.renderer._getViewportState();
         const r =
           this._mirrorActive && this._baseRect
             ? this._baseRect
             : this.el.getBoundingClientRect();
-        this._shadowEl.style.left = `${r.left + viewport.offsetLeft}px`;
-        this._shadowEl.style.top = `${r.top + viewport.offsetTop}px`;
+        this._shadowEl.style.left = `${r.left + window.scrollX}px`;
+        this._shadowEl.style.top = `${r.top + window.scrollY}px`;
         this._shadowEl.style.width = `${r.width}px`;
         this._shadowEl.style.height = `${r.height}px`;
         this._shadowEl.style.borderRadius = `${this.radiusCss}px`;
@@ -1922,7 +1925,7 @@
         if (!this._shadowEl) {
           this._shadowEl = document.createElement("div");
           Object.assign(this._shadowEl.style, {
-            position: "fixed",
+            position: "absolute",
             pointerEvents: "none",
             zIndex: effectiveZ(this.el) - 2,
             boxShadow: SHADOW_VAL,
@@ -2414,7 +2417,12 @@
 
     let renderer = window.__liquidGLRenderer__;
     if (!renderer) {
-      renderer = new liquidGLRenderer(options.snapshot, options.resolution);
+      const container = options.container
+        ? (typeof options.container === "string"
+            ? document.querySelector(options.container)
+            : options.container)
+        : document.body;
+      renderer = new liquidGLRenderer(options.snapshot, options.resolution, container);
       window.__liquidGLRenderer__ = renderer;
     }
 
